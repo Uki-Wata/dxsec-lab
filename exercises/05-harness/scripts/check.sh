@@ -4,6 +4,9 @@
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export PATH="$HOME/.local/bin:$PATH"
+# Codex のサンドボックスの中ではホームの下に書けないため、semgrep の設定とログを一時フォルダに置く
+tmp_semgrep=$(mktemp -d)
+export SEMGREP_SETTINGS_FILE="$tmp_semgrep/settings.yml" SEMGREP_LOG_FILE="$tmp_semgrep/semgrep.log" SEMGREP_ENABLE_VERSION_CHECK=0
 fail=0
 
 echo "== 1/3 秘密情報の検査（betterleaks）"
