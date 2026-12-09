@@ -80,8 +80,8 @@ while read -r id gh name; do
 | SECRET_KEY_PARAM_ARN | ${param_arn} |
 | INSPECTOR_SCAN | ${INSPECTOR_SCAN:-true} |
 
-- ステージングのURL：https://$(ep "$stg")
-- 本番のURL：https://$(ep "$prod")
+- ステージングのURL：https://$(ep "$stg" | sed "s|^https*://||")
+- 本番のURL：https://$(ep "$prod" | sed "s|^https*://||")
 CARD
 
   # 同じ値を受講者の Cloud9 に置く（set-github.sh が読む。手で打たなくて済むように）
