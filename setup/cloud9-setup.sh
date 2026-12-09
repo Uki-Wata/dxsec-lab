@@ -11,6 +11,16 @@ if ! grep -q 'HOME/.local/bin' ~/.bashrc; then
 fi
 export PATH="$HOME/.local/bin:$PATH"
 
+echo "== ディスクの確認（講師が EBS を広げていれば、ファイルシステムも広げます）"
+root_src=$(findmnt -n -o SOURCE /)
+root_disk="/dev/$(lsblk -n -o PKNAME "$root_src")"
+root_part=$(cat "/sys/class/block/$(basename "$root_src")/partition" 2>/dev/null || echo "")
+if [ -n "$root_part" ] && command -v growpart >/dev/null; then
+  sudo growpart "$root_disk" "$root_part" >/dev/null 2>&1 || true
+  sudo xfs_growfs -d / >/dev/null 2>&1 || true
+fi
+df -h / | tail -1
+
 echo "== Node.js の確認"
 if ! command -v node >/dev/null || [ "$(node -e 'console.log(process.versions.node.split(".")[0])')" -lt 20 ]; then
   echo "Node.js 20 以上が見つからないため、入れます"

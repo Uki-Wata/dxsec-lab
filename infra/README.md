@@ -13,6 +13,7 @@ Claude Code に任せる場合は、このフォルダで Claude Code を起動�
 | AWS（共通） | GitHub の OIDC の接続先、ECS の役割とクラスター、受講者のグループ、予算の通知 | `10-shared.sh` | 1週間前 |
 | AWS（受講者ごと） | IAM ユーザーと受講者カード | `20-users.sh` | 1週間前 |
 | AWS（受講者ごと） | Cloud9 の環境（t3.large、30分で自動停止） | `30-cloud9.sh` | 1週間前 |
+| AWS（受講者ごと） | Cloud9 のディスクを 30GB に広げる | `31-cloud9-disk.sh` | 1週間前 |
 | AWS（受講者ごと） | Cloud9 に道具と `start.sh` を前もって入れる | `35-cloud9-prepare.sh` | 前日 |
 | AWS（受講者ごと） | ECS Express Mode のステージングと本番、ECR、配置の役割、SECRET_KEY | `40-cd-up.sh` | 2日目の朝 |
 | AWS（アカウント） | Inspector による ECR の検査 | `50-scan-on.sh` | 2日目の朝 |
@@ -54,6 +55,8 @@ bash scripts/00-preflight.sh
 bash scripts/10-shared.sh
 bash scripts/20-users.sh
 bash scripts/30-cloud9.sh
+# 数分後、インスタンスができてから
+bash scripts/31-cloud9-disk.sh
 ```
 
 `out/cards/` に受講者カードができます。**初回のパスワードを含むため、印刷して当日手渡しし、ファイルは講義のあとに消してください。**
