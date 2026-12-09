@@ -33,7 +33,15 @@ for name, line in old.items():
         out.append(line + "\n")
 open(sys.argv[2], "w", encoding="utf-8").writelines(out)
 PY
-git add app/requirements.txt
+# 使われない古い log4j（Log4Shell を含む版）を、イメージの中に置くだけ置きます。
+# このアプリは Python なので Java は入っておらず、この jar が実行されることはありません。
+# Maven Central の公開物を取り、指紋（SHA-256）が合うかを確かめてから置きます。
+J=app/unused-java/log4j-core-2.14.1.jar
+mkdir -p app/unused-java
+curl -fsSL -o "$J" https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar
+echo "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0  $J" | sha256sum -c --quiet -   || { rm -f "$J"; echo "log4j の jar の指紋が合いません。講師に声をかけてください"; exit 1; }
+cp "$E/sample/unused-java-README.md" app/unused-java/README.md
+git add app/requirements.txt app/unused-java
 git commit -q -m "演習4：部品を古い版にして、ステージングで調べる" || true
 git push -q -u origin try/old-deps --force
 echo "   GitHub の Actions で deploy が動き始めます。本番（production）の段階は飛ばされます"
