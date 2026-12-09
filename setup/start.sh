@@ -21,6 +21,7 @@ fi
 step "1/4 GitHub にログインします"
 if ! gh auth status >/dev/null 2>&1; then
   echo "このあと表示される8けたのコードを、手元のブラウザで https://github.com/login/device に入れてください"
+  echo "途中で2回 Enter を求められたら、どちらもそのまま Enter を押してください。コードの有効期限は15分です"
   gh auth login --hostname github.com --git-protocol https --web
 fi
 gh auth setup-git
@@ -44,6 +45,7 @@ if [ "${missing:-0}" = 1 ]; then bash dxsec-lab/setup/cloud9-setup.sh --no-login
 step "4/4 Codex にログインします"
 if [ ! -f ~/.codex/auth.json ]; then
   echo "このあと表示されるURLを手元のブラウザで開き、配布済みのアカウントでログインしてから、コードを入れてください"
+  echo "コードの有効期限は15分です。切れたときは、コマンド集の最初のコマンドをもう一度貼り付けてください"
   codex login --device-auth
 fi
 
