@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習4：GitHub に環境（staging、production）と変数を設定します
+# 演習3：GitHub に環境（staging、production）と変数を設定します
 # 値は、講師が Cloud9 に置いた ~/environment/.dxsec/cd.env から読みます（受講者カードと同じ値です）
 set -euo pipefail
 ENV_FILE=~/environment/.dxsec/cd.env

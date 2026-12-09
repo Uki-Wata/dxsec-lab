@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 受講者の Cloud9 のディスク（EBS）を CLOUD9_VOLUME_GB に広げる
-# Cloud9 の作成の既定は 10GB で、OS と道具を入れると第6コマの Grype のデータベースが入らないため
+# Cloud9 の作成の既定は 10GB で、OS と道具を入れると第7コマの Grype のデータベースが入らないため
 # 30-cloud9.sh のあと、インスタンスができてから（数分後に）実行します。広げたボリュームは小さくできません
 source "$(dirname "$0")/lib.sh"
 

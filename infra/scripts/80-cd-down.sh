@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習4の配置先（ECS Express Mode のサービス）を消す。第7コマが終わったら実行します
+# 演習3の配置先（ECS Express Mode のサービス）を消す。第7コマ（ステージングを使う演習4）が終わったら実行します
 # ECR のイメージと配置の役割は残します（すべて消すときは 90-teardown.sh）
 source "$(dirname "$0")/lib.sh"
 

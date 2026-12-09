@@ -44,7 +44,7 @@ codex --version
 echo "== 検査の道具"
 bash "$HERE/install-tools.sh"
 
-echo "== Docker の確認（第7コマで使います）"
+echo "== Docker の確認（第6コマで使います）"
 docker --version || echo "※ Docker が見つかりません。講師に伝えてください"
 
 if [ "${1:-}" = "--no-login" ]; then exit 0; fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grype の結果から、KEV と EPSS の情報を付けた表（CSV）を作ります（演習3の手順3）
+"""Grype の結果から、KEV と EPSS の情報を付けた表（CSV）を作ります（演習4の手順3）
 
 使い方：
   grype sbom:sbom.cdx.json -o json --file grype.json

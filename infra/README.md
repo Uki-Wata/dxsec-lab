@@ -100,7 +100,7 @@ bash scripts/50-scan-on.sh
 ```
 
 - Security Hub をコンソールで有効にする
-- `40-cd-up.sh` は、演習4の値を受講者カードに書き足し、同じ値を各 Cloud9 の `~/environment/.dxsec/cd.env` にも置きます。受講者は `set-github.sh` で GitHub に登録するので、値を手で打つ必要はありません
+- `40-cd-up.sh` は、演習3の値を受講者カードに書き足し、同じ値を各 Cloud9 の `~/environment/.dxsec/cd.env` にも置きます。受講者は `set-github.sh` で GitHub に登録するので、値を手で打つ必要はありません
 
 ### 2日目の終わり
 

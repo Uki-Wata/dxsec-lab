@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習4（第7コマ）の配置先を作る。2日目の朝か、第7コマの前に実行します
+# 演習3（第6コマ）の配置先を作る。2日目の朝か、第6コマの前に実行します
 #   1. 受講者ごとに ECS Express Mode のサービスを2つ（ステージングと本番）作る
 #   2. アプリの SECRET_KEY を SSM のパラメーター（SecureString）に置く
 #   3. 受講者ごとの ECR と配置の役割（OIDC）を CloudFormation で作る
@@ -75,9 +75,9 @@ while read -r id gh name; do
   log "3/3 $id の受講者カードに書き足します"
   card="$OUT/cards/${id}.md"
   touch "$card" && chmod 600 "$card"
-  sed -i '/^## 演習4/,$d' "$card"
+  sed -i '/^## 演習3/,$d' "$card"
   cat >> "$card" <<CARD
-## 演習4（第7コマ）で GitHub の Variables に登録する値
+## 演習3（第6コマ）で GitHub の Variables に登録する値
 
 | 名前 | 値 |
 |---|---|
@@ -94,6 +94,7 @@ while read -r id gh name; do
 CARD
 
   # 同じ値を受講者の Cloud9 に置く（set-github.sh が読む。手で打たなくて済むように）
+  stg_url="https://$(ep "$stg" | sed "s|^https*://||")"
   inst=""
   if [ "${CLOUD9_SSM_PREPARE:-true}" = "true" ]; then inst=$(cloud9_instance "$id"); fi
   if [ -n "$inst" ] && ensure_running "$inst"; then
@@ -107,6 +108,7 @@ STG_SERVICE_ARN=${stg}
 PROD_SERVICE_ARN=${prod}
 SECRET_KEY_PARAM_ARN=${param_arn}
 INSPECTOR_SCAN=${INSPECTOR_SCAN:-true}
+STG_URL=${stg_url}
 ENV
 SCRIPT
     log "$id の Cloud9 に値を置きました"
