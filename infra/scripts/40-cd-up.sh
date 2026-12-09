@@ -51,11 +51,20 @@ while read -r id gh name; do
   stg=$(service_arn "${PREFIX}-${id}-stg"); prod=$(service_arn "${PREFIX}-${id}-prod")
   if [ -z "$stg" ] || [ -z "$prod" ]; then warn "$id のサービスが見つからないため飛ばします"; continue; fi
 
+  # OIDC の sub の新しい形式に使う、ユーザーとリポジトリの数字の id（公開の情報なので、ログインせずに取れる）
+  gh_id() { curl -fsSL "https://api.github.com/$1" | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])'; }
+  gh_uid=$(gh_id "users/$gh" 2>/dev/null) || gh_uid=""
+  repo_id=$(gh_id "repos/$gh/$REPO_NAME" 2>/dev/null) || repo_id=""
+  if [ -z "$gh_uid" ] || [ -z "$repo_id" ]; then
+    warn "$id：$gh/$REPO_NAME の id を取れないため飛ばします（リポジトリができているかを確かめてください）"; continue
+  fi
+
   aws cloudformation deploy \
     --stack-name "${PREFIX}-${id}" \
     --template-file "$INFRA/cfn/student.yaml" \
     --capabilities CAPABILITY_NAMED_IAM \
     --parameter-overrides Prefix="$PREFIX" StudentId="$id" GitHubUser="$gh" RepoName="$REPO_NAME" \
+      GitHubUserId="$gh_uid" RepoId="$repo_id" \
       OidcProviderArn="$OIDC" TaskExecutionRoleArn="$EXEC_ROLE" ExpressInfrastructureRoleArn="$INFRA_ROLE" \
       StgServiceArn="$stg" ProdServiceArn="$prod" \
     --tags Project="$PREFIX" dxsec-student="$id" Owner="$OWNER_TAG" Purpose="$PURPOSE_TAG" >/dev/null
