@@ -15,6 +15,7 @@ cp exercises/05-harness/AGENTS.md .
 cp exercises/05-harness/scripts/check.sh scripts/
 # app/ を空にし、Dockerfile と指示文だけを置く
 git rm -r -q app
+rm -rf app   # テストの一時ファイルなど、Git に入っていない残りも消す
 mkdir -p app
 cp exercises/06-cd/templates/Dockerfile app/
 cp exercises/06-cd/own-app/指示文.txt app/
