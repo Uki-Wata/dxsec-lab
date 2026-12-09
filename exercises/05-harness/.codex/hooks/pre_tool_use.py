@@ -125,6 +125,12 @@ def check_bash(cmd: str) -> None:
         deny("鍵や認証情報が入ったファイル（.env、~/.aws など）は読み書きできません。設定の例は .env.example を見てください。")
     if re.search(r"\b(rm|git\s+rm|mv)\b[^;&|]*(\btests?/|test_\w*\.py)", cmd):
         deny("テストを消したり移したりしようとしています。テストが通らないときは、テストではなくアプリのコードを直してください。")
+    # シェルやスクリプトからテストのファイルを書き換えると、パッチの検査（テストの関数を減らしていないか）を通らないため止める
+    if re.search(r"(\btests?/|test_\w*\.py)", cmd) and re.search(
+        r"write_text|write_bytes|open\([^)]*['\"][wax]\+?b?['\"]|\.unlink\(|os\.remove|\bsed\s+-i|\bperl\s+-\w*i|\btee\b|\btruncate\b|>>?\s*['\"]?[\w./-]*(tests?/|test_)",
+        cmd,
+    ):
+        deny("シェルやスクリプトからテストのファイルを書き換えることはできません。テストの追加や修正は、パッチ（apply_patch）で行ってください。")
     for p in PROTECTED:
         if re.search(rf"(>|tee|sed\s+-i|mv|cp|rm)[^;&|]*{re.escape(p)}", cmd):
             deny(f"{p} はハーネスの設定なので変更できません。")
