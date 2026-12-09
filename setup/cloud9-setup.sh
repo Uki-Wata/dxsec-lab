@@ -26,6 +26,8 @@ fi
 python3.11 --version
 
 echo "== Codex CLI"
+# Cloud9 の Node.js は root の場所に入っているため、npm の入れ先を自分の ~/.local にする（sudo を使わないため）
+npm config set prefix "$HOME/.local"
 npm install -g @openai/codex >/dev/null
 codex --version
 
