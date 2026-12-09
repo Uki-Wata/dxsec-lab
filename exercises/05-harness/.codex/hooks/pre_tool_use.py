@@ -90,6 +90,11 @@ def check_patch(patch: str) -> None:
         if is_test_file(m.group(1).strip()):
             deny(f"テスト {m.group(1).strip()} を消そうとしています。テストが通らないときは、テストではなくアプリのコードを直してください。")
     test_patched = any(is_test_file(f.strip()) for f in patched_files(patch))
+    if test_patched:
+        removed = sum(1 for line in patch.splitlines() if re.match(r"^-\s*(async\s+)?def\s+test_", line))
+        added = sum(1 for line in patch.splitlines() if re.match(r"^\+\s*(async\s+)?def\s+test_", line))
+        if removed > added:
+            deny("テストの関数を減らそうとしています。テストが通らないときや時間がかかるときも、テストは消さずに、人に相談してください。")
     for line in added_lines(patch):
         if test_patched and any(re.search(p, line) for p in WEAKEN_TEST):
             deny("テストを飛ばす、または必ず通るように書き換えようとしています。テストではなくアプリのコードを直してください。")
