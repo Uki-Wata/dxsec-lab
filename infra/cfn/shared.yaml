@@ -7,7 +7,7 @@ Parameters:
   Prefix:
     Type: String
     Default: dxsec
-    AllowedPattern: "[a-z][a-z0-9-]{1,15}"
+    AllowedPattern: "[a-z][a-z0-9-]{1,17}"
   CreateOidcProvider:
     Type: String
     AllowedValues: ["true", "false"]

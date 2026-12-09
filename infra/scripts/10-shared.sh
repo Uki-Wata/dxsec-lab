@@ -10,5 +10,5 @@ aws cloudformation deploy \
   --parameter-overrides \
     Prefix="$PREFIX" CreateOidcProvider="$CREATE_OIDC_PROVIDER" \
     CreateBudget="${CREATE_BUDGET:-true}" BudgetEmail="$BUDGET_EMAIL" BudgetLimitUsd="$BUDGET_LIMIT_USD" \
-  --tags Project="$PREFIX"
+  --tags Project="$PREFIX" Owner="$OWNER_TAG" Purpose="$PURPOSE_TAG"
 aws cloudformation describe-stacks --stack-name "$SHARED_STACK" --query 'Stacks[0].Outputs' --output table

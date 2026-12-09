@@ -58,7 +58,7 @@ while read -r id gh name; do
     --parameter-overrides Prefix="$PREFIX" StudentId="$id" GitHubUser="$gh" RepoName="$REPO_NAME" \
       OidcProviderArn="$OIDC" TaskExecutionRoleArn="$EXEC_ROLE" ExpressInfrastructureRoleArn="$INFRA_ROLE" \
       StgServiceArn="$stg" ProdServiceArn="$prod" \
-    --tags Project="$PREFIX" dxsec-student="$id" >/dev/null
+    --tags Project="$PREFIX" dxsec-student="$id" Owner="$OWNER_TAG" Purpose="$PURPOSE_TAG" >/dev/null
   out() { aws cloudformation describe-stacks --stack-name "${PREFIX}-${id}" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
   repo_uri=$(out RepositoryUri); role=$(out DeployRoleArn)
   ep() { aws ecs describe-express-gateway-service --service-arn "$1" --query 'service.activeConfigurations[0].ingressPaths[0].endpoint' --output text; }

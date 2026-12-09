@@ -14,7 +14,7 @@ while read -r id gh name; do
     continue
   fi
   log "$user を作ります"
-  aws iam create-user --user-name "$user" --tags Key=Project,Value="$PREFIX" Key=dxsec-student,Value="$id" >/dev/null
+  aws iam create-user --user-name "$user" --tags Key=Project,Value="$PREFIX" Key=dxsec-student,Value="$id" Key=Owner,Value="$OWNER_TAG" Key=Purpose,Value="$PURPOSE_TAG" >/dev/null
   aws iam add-user-to-group --user-name "$user" --group-name "$GROUP"
   pw="$(python3 -c 'import secrets,string;a=string.ascii_letters+string.digits;print("Dx-"+"".join(secrets.choice(a) for _ in range(14))+"-9")')"
   aws iam create-login-profile --user-name "$user" --password "$pw" --password-reset-required >/dev/null

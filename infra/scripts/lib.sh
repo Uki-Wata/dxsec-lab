@@ -14,6 +14,8 @@ export AWS_PROFILE AWS_REGION AWS_PAGER=""
 
 STUDENTS_CSV="$INFRA/students.csv"
 SHARED_STACK="${PREFIX}-shared"
+OWNER_TAG="${OWNER_TAG:-instructor}"
+PURPOSE_TAG="${PURPOSE_TAG:-$PREFIX}"
 
 log()  { printf '\033[1;34m[%s]\033[0m %s\n' "$(date +%H:%M:%S)" "$*"; }
 warn() { printf '\033[1;31m[注意]\033[0m %s\n' "$*" >&2; }

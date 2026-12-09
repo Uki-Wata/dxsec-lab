@@ -47,7 +47,7 @@ while read -r id gh name; do
     --automatic-stop-time-minutes "$CLOUD9_AUTOSTOP_MINUTES" \
     --connection-type CONNECT_SSM \
     --owner-arn "arn:aws:iam::${ACCOUNT}:user/${PREFIX}-${id}" \
-    --tags Key=Project,Value="$PREFIX" Key=dxsec-student,Value="$id" \
+    --tags Key=Project,Value="$PREFIX" Key=dxsec-student,Value="$id" Key=Owner,Value="$OWNER_TAG" Key=Purpose,Value="$PURPOSE_TAG" \
     --query environmentId --output text
 done < <(students)
 log "作成を始めました。数分後に 60-status.sh で状態を確かめてください"

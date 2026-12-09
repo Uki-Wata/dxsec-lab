@@ -50,13 +50,13 @@ oidc=""
 aws cloudformation delete-stack --stack-name "$SHARED_STACK"
 aws cloudformation wait stack-delete-complete --stack-name "$SHARED_STACK" || warn "$SHARED_STACK の削除を確かめてください"
 
-# OIDC の接続先はアカウントに1つだけなので、演習のもの以外のロールが使っていないときだけ消す
+# OIDC の接続先はアカウントに1つだけなので、使っているロールが残っていないときだけ消す（演習のロールは、ここまでに消えている）
 if [ -n "$oidc" ]; then
   others=$(aws iam list-roles --output json | python3 -c '
 import json, sys
 for r in json.load(sys.stdin)["Roles"]:
-    if not r["RoleName"].startswith(sys.argv[1]) and "token.actions.githubusercontent.com" in json.dumps(r["AssumeRolePolicyDocument"]):
-        print(r["RoleName"])' "${PREFIX}-") || others="（確かめられません）"
+    if "token.actions.githubusercontent.com" in json.dumps(r["AssumeRolePolicyDocument"]):
+        print(r["RoleName"])') || others="（確かめられません）"
   if [ -n "$others" ]; then
     warn "GitHub の OIDC の接続先は、ほかのロールが使っているため残します：$(tr '\n' ' ' <<<"$others")"
   else
