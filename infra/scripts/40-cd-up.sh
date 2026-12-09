@@ -95,6 +95,7 @@ CARD
 
   # 同じ値を受講者の Cloud9 に置く（set-github.sh が読む。手で打たなくて済むように）
   stg_url="https://$(ep "$stg" | sed "s|^https*://||")"
+  prod_url="https://$(ep "$prod" | sed "s|^https*://||")"
   inst=""
   if [ "${CLOUD9_SSM_PREPARE:-true}" = "true" ]; then inst=$(cloud9_instance "$id"); fi
   if [ -n "$inst" ] && ensure_running "$inst"; then
@@ -109,6 +110,7 @@ PROD_SERVICE_ARN=${prod}
 SECRET_KEY_PARAM_ARN=${param_arn}
 INSPECTOR_SCAN=${INSPECTOR_SCAN:-true}
 STG_URL=${stg_url}
+PROD_URL=${prod_url}
 ENV
 SCRIPT
     log "$id の Cloud9 に値を置きました"

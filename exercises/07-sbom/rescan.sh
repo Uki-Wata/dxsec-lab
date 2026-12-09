@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習4の自由演習：try/old-deps の今の中身で、SBOM と Grype の結果を作り直します
+# 演習4の手順6：try/old-deps の今の中身で、SBOM と Grype の結果を作り直します
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 L=~/environment/dxsec-lab
