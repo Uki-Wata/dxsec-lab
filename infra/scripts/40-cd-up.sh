@@ -29,7 +29,7 @@ while read -r id gh name; do
       --cpu 256 --memory 512 \
       --scaling-target minTaskCount=1,maxTaskCount=1 \
       --tags key=Project,value="$PREFIX" key=dxsec-student,value="$id" \
-      --monitor-mode TEXT-ONLY > "$OUT/logs/create-$svc.log" 2>&1 &
+      --monitor-resources DEPLOYMENT --monitor-mode TEXT-ONLY > "$OUT/logs/create-$svc.log" 2>&1 &
     pids+=($!)
     sleep 2
   done
