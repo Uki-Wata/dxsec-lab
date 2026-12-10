@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習4：部品を古い版にしたアプリを、try/old-deps のブランチからステージングだけに出し、
+# 演習4：OSSを古いバージョンにしたアプリを、try/old-deps のブランチからステージングだけに出し、
 #        同じ中身で SBOM の作成、照合、KEV と EPSS の付与まで行います
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
@@ -9,10 +9,10 @@ E=$L/exercises/07-sbom
 cd "$L"
 [ -f .github/workflows/deploy.yml ] || { echo "deploy.yml がありません。第6コマの演習3を先に終えてください"; exit 1; }
 
-echo "== 1 部品を古い版にして、ステージングだけに出します（try/old-deps のブランチ）"
+echo "== 1 OSSを古いバージョンにして、ステージングだけに出します（try/old-deps のブランチ）"
 git switch main -q && git pull -q
 git switch -C try/old-deps -q
-# app/requirements.txt の中で、古い版の一覧にある部品だけを置き換えます（ほかの部品はそのまま）
+# app/requirements.txt の中で、古いバージョンの一覧にあるOSSだけを置き換えます（ほかのOSSはそのまま）
 python3 - "$E/sample/requirements-old.txt" app/requirements.txt <<'PY'
 import re, sys
 old = {}
@@ -42,7 +42,7 @@ curl -fsSL -o "$J" https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j
 echo "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0  $J" | sha256sum -c --quiet -   || { rm -f "$J"; echo "log4j の jar の指紋が合いません。講師に声をかけてください"; exit 1; }
 cp "$E/sample/unused-java-README.md" app/unused-java/README.md
 git add app/requirements.txt app/unused-java
-git commit -q -m "演習4：部品を古い版にして、ステージングで調べる" || true
+git commit -q -m "演習4：OSSを古いバージョンにして、ステージングで調べる" || true
 git push -q -u origin try/old-deps --force
 echo "   GitHub の Actions で deploy が動き始めます。本番（production）の段階は飛ばされます"
 

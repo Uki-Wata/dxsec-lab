@@ -40,15 +40,15 @@ def main(path):
         if key in rows:
             continue
         rows[key] = {
-            "部品": name, "版": ver, "脆弱性の番号": cve, "CVSS": score,
+            "OSS": name, "バージョン": ver, "脆弱性の番号": cve, "CVSS": score,
             "KEVに載っているか": f"はい（{kev.get('dateAdded', '')}）" if kev else "いいえ",
             "EPSS": epss["epss"] if epss else "",
             "EPSSの順位（百分位）": epss["percentile"] if epss else "",
-            "直った版": fixed,
+            "直ったバージョン": fixed,
             "概要": (next((x.get("description") for x in metas if x.get("description")), "") or "")[:80],
         }
     out = sorted(rows.values(), key=lambda r: (r["KEVに載っているか"] == "いいえ", -float(r["EPSS"] or 0)))
-    cols = ["部品", "版", "脆弱性の番号", "CVSS", "KEVに載っているか", "EPSS", "EPSSの順位（百分位）", "直った版", "概要"]
+    cols = ["OSS", "バージョン", "脆弱性の番号", "CVSS", "KEVに載っているか", "EPSS", "EPSSの順位（百分位）", "直ったバージョン", "概要"]
     w = csv.DictWriter(sys.stdout, fieldnames=cols, extrasaction="ignore")
     w.writeheader()
     w.writerows(out)
