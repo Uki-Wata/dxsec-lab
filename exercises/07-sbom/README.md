@@ -16,7 +16,7 @@ log4j の jar は、Maven Central の公開物を `run.sh` が取り、SHA-256 �
 
 ## 練習用のSBOM
 
-`練習用のSBOM.json` は、講義の練習4で使う小さな SBOM です。架空の点検記録アプリの部品8つを、CycloneDX の形式で書いています。
+`練習用のSBOM.json` は、講義の練習3で使う小さな SBOM です。架空の点検記録アプリの部品8つを、CycloneDX の形式で書いています。
 Cloud9 で開き、Ctrl＋F で `log4j` を探して、部品の名前、版、PURL を目で読み取ります。演習で Syft が作る `sbom-work/sbom.cdx.json` も、同じ形式です。
 
 ## 前提カード

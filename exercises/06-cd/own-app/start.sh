@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 自由演習：自分のアプリを作るためのブランチ try/own-app を用意します
+# 演習3の手順6：自分のアプリを作るためのブランチ try/own-app を用意します
 # 今のアプリ（main）は消さずに残ります。push すると、ステージングだけに配置されます（本番には出ません）
 set -euo pipefail
 cd ~/environment/dxsec-lab
