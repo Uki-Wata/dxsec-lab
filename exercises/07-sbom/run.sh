@@ -48,7 +48,7 @@ echo "   GitHub の Actions で deploy が動き始めます。本番（producti
 
 echo "== 2 SBOM を作ります（Syft）"
 rm -rf "$W" && cp -r "$L/app" "$W"
-cp "$E/判定シート.csv" "$E/vex-template.json" "$E/指示文.txt" "$W/"
+cp "$E/判定シート.csv" "$E/vex-example.json" "$E/指示文.txt" "$W/"
 cd "$W"
 syft dir:. -o cyclonedx-json=sbom.cdx.json -o table
 echo "== 3 脆弱性の情報と照らし合わせます（Grype。EPSS と KEV の列も出ます）"
