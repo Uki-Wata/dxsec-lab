@@ -1,30 +1,29 @@
-"""判定が正しいかを確かめるテスト"""
-from inspection.judge import is_within, judge
+"""合否の判定が、表（合否の期待.csv）のとおりになるかを確かめるテスト
+
+表の1行が、テストの1件です。「この点数なら、こう判定されるはず」という期待を、
+表に1行足すだけでテストを増やせます。
+"""
+import csv
+from pathlib import Path
+
+import pytest
+
+from grading.rule import judge
+
+表 = Path(__file__).with_name("合否の期待.csv")
+
+with 表.open(encoding="utf-8", newline="") as f:
+    期待の一覧 = [(int(行["点数"]), 行["期待する判定"].strip()) for 行 in csv.DictReader(f)]
 
 
-def test_振動速度が上限以下なら基準内():
-    assert is_within("振動速度", 4.5) is True
-
-
-def test_振動速度が上限を超えると基準外():
-    assert is_within("振動速度", 9.8) is False
-
-
-def test_軸受温度が上限を超えると基準外():
-    assert is_within("軸受温度", 85.0) is False
-
-
-def test_絶縁抵抗が下限を下回ると基準外():
-    assert is_within("絶縁抵抗", 0.5) is False
-
-
-def test_油圧は範囲の中なら基準内():
-    assert is_within("油圧", 0.42) is True
-
-
-def test_油圧が範囲の外なら基準外():
-    assert is_within("油圧", 0.55) is False
-
-
-def test_登録されていない項目は案内を返す():
-    assert "登録されていない" in judge("騒音", 60)
+@pytest.mark.parametrize(
+    "点数, 期待",
+    期待の一覧,
+    ids=[f"{点数}点は{期待}" for 点数, 期待 in 期待の一覧],
+)
+def test_合否の判定(点数, 期待, record_property):
+    実際 = judge(点数)
+    record_property("点数", 点数)
+    record_property("期待", 期待)
+    record_property("実際", 実際)
+    assert 実際 == 期待, f"{点数}点は「{期待}」のはずが、「{実際}」と判定されました"

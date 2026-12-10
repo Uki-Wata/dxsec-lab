@@ -18,7 +18,7 @@
 
 | コマ | 演習 | フォルダ |
 |---|---|---|
-| 1日目 第1コマ | CI のハンズオン | `inspection/`、`tests/`、`.github/workflows/ci.yml` |
+| 1日目 第1コマ | CI のハンズオン | `grading/`、`tests/`、`.github/workflows/ci.yml` |
 | 1日目 第2コマ | ワーク　届いた脆弱性情報への対応の判断 | `exercises/02-kev` |
 | 1日目 第3コマ | 脆弱な業務アプリを操作するハンズオン | `exercises/03-vulnapp` |
 | 1日目 第4コマ | 演習1　ハーネスなしでアプリを作る | `exercises/04-vibe` |
