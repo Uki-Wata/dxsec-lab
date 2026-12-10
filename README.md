@@ -18,8 +18,8 @@ CI/CD と AI エージェント（Codex）を使った開発を一通り体験�
 
 | コマ | 演習 | フォルダ |
 |---|---|---|
-| 1日目 第1コマ | 簡単なCIの体験 | `inspection/`、`tests/`、`.github/workflows/ci.yml` |
-| 1日目 第3コマ | 脆弱な業務アプリの操作体験 | `exercises/03-vulnapp` |
+| 1日目 第1コマ | 簡単なCIのハンズオン | `inspection/`、`tests/`、`.github/workflows/ci.yml` |
+| 1日目 第3コマ | 脆弱な業務アプリを操作するハンズオン | `exercises/03-vulnapp` |
 | 1日目 第4コマ | 演習1　ハーネスなしでアプリを作る | `exercises/04-vibe` |
 | 2日目 第5コマ | 演習2　ハーネス付きで作り直す | `exercises/05-harness` |
 | 2日目 第6コマ | 演習3　CD の組み立てと、ワークフローの検査 | `exercises/06-cd` |
