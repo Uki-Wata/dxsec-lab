@@ -23,7 +23,7 @@ while read -r id gh name; do
   cat > "$card" <<CARD
 # 受講者カード（${name}）
 
-## AWS へのログイン（第1コマ）
+## AWS へのログイン（第3コマ）
 
 - ログインのURL：https://${ACCOUNT}.signin.aws.amazon.com/console
 - ユーザー名：${user}
