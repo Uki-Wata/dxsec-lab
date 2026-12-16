@@ -32,7 +32,7 @@
 | 役割 | 使うもの |
 |---|---|
 | 開発環境 | AWS Cloud9（受講者ごとに1つ） |
-| AI エージェント | Codex CLI（配布したアカウントを使います） |
+| AI エージェント | Codex CLI（所属の組織から配布されている ChatGPT のアカウントを使います） |
 | コードの置き場所と CI/CD | GitHub（無料プラン、Public リポジトリ）と GitHub Actions |
 | 配置先 | Amazon ECR、Amazon ECS（Express Mode） |
 | 検査 | Betterleaks、Semgrep、CodeQL、Grype、Syft、zizmor、actionlint、pre-commit、Amazon Inspector |
