@@ -40,7 +40,9 @@ register_github_user() {
     tok=$(curl -fsS -m 3 -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169.254.169.254/latest/api/token 2>/dev/null) || return 1
     region=$(curl -fsS -m 3 -H "X-aws-ec2-metadata-token: $tok" http://169.254.169.254/latest/meta-data/placement/region 2>/dev/null) || return 1
   fi
-  aws ssm put-parameter --region "$region" --name "/${user%-*}-github/${user}" --type String --value "$1" --overwrite >/dev/null 2>&1
+  # 登録先は /dxsec-github/<ユーザー名>。前の作りの環境では /<ユーザー名の頭>-github/<ユーザー名> なので、だめならそちらに書く
+  aws ssm put-parameter --region "$region" --name "/dxsec-github/${user}" --type String --value "$1" --overwrite >/dev/null 2>&1 \
+    || aws ssm put-parameter --region "$region" --name "/${user%-*}-github/${user}" --type String --value "$1" --overwrite >/dev/null 2>&1
 }
 if register_github_user "$login"; then
   echo "GitHub のユーザー名が登録されました"
