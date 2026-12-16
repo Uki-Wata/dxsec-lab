@@ -34,7 +34,7 @@
 | 開発環境 | AWS Cloud9（受講者ごとに1つ） |
 | AI エージェント | Codex CLI（所属の組織から配布されている ChatGPT のアカウントを使います） |
 | コードの置き場所と CI/CD | GitHub（無料プラン、Public リポジトリ）と GitHub Actions |
-| 配置先 | Amazon ECR、Amazon ECS（Express Mode） |
+| デプロイ先 | Amazon ECR、Amazon ECS（Express Mode） |
 | 検査 | Betterleaks、Semgrep、CodeQL、Grype、Syft、zizmor、actionlint、pre-commit、Amazon Inspector |
 
 なお、講師が環境を作るための手順は `infra/README.md` にあります。
