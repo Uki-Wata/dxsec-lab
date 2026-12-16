@@ -60,5 +60,5 @@ echo
 STG_URL=""
 [ -f ~/environment/.dxsec/cd.env ] && STG_URL=$(sed -n 's/^STG_URL=//p' ~/environment/.dxsec/cd.env)
 echo "できました。左のファイルの一覧で sbom-work を開き、判定の材料.csv と 判定シート.csv を見てください"
-echo "ステージングのURL：${STG_URL:-受講者カードを見てください}"
+echo "ステージングのURL：${STG_URL:-講師に聞いてください}"
 cd "$L" && git switch main -q

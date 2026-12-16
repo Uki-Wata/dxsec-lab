@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cloud9 で最初に1回だけ実行します（第3コマのはじめ）
-#   1. GitHub にログインする（手元のブラウザでコードを入れる）
+#   1. GitHub にログインする（手元のブラウザでコードを入れる）。ユーザー名を、講師の AWS に登録する
 #   2. 自分の dxsec-lab を Cloud9 に取ってくる
 #   3. 道具が入っていなければ入れる
 #   4. Codex にログインする（手元のブラウザでコードを入れる）
@@ -28,6 +28,26 @@ gh auth setup-git
 login=$(gh api user --jq .login)
 uid=$(gh api user --jq .id)
 echo "ログインしました：$login"
+
+# GitHub のユーザー名を、講師の AWS（SSM のパラメーター）に登録する。第6コマの配置先の準備に使う
+# Cloud9 の一時的な認証情報は、受講者の IAM ユーザーの権限で動く。書けるのは、自分の番号のパラメーターだけ
+register_github_user() {
+  local arn user region tok
+  arn=$(aws sts get-caller-identity --query Arn --output text 2>/dev/null) || return 1
+  case "$arn" in arn:aws:iam::*:user/*) user="${arn##*/}";; *) return 1;; esac
+  region=$(aws configure get region 2>/dev/null || true)
+  if [ -z "$region" ]; then
+    tok=$(curl -fsS -m 3 -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169.254.169.254/latest/api/token 2>/dev/null) || return 1
+    region=$(curl -fsS -m 3 -H "X-aws-ec2-metadata-token: $tok" http://169.254.169.254/latest/meta-data/placement/region 2>/dev/null) || return 1
+  fi
+  aws ssm put-parameter --region "$region" --name "/${user%-*}-github/${user}" --type String --value "$1" --overwrite >/dev/null 2>&1
+}
+if register_github_user "$login"; then
+  echo "GitHub のユーザー名が登録されました"
+else
+  # 登録できなくても、準備は止めない
+  echo "GitHub のユーザー名を自動で登録できませんでした。あとで、講師に受講者番号とユーザー名（$login）を伝えてください"
+fi
 
 step "2/4 自分のリポジトリを取ってきます"
 if [ ! -d dxsec-lab ]; then

@@ -5,7 +5,7 @@
 # 第7コマ（演習4）では、try/ で始まるブランチを push して、ステージングだけに出します。
 #   本番に出るのは main だけです。try/ のブランチでは、検査で重大な脆弱性が見つかっても止めずに記録し、
 #   ステージングで「本当に届くか」を確かめる材料にします
-# 値は GitHub の Settings → Secrets and variables → Actions → Variables に、受講者カードのとおりに登録します
+# 値は GitHub の Settings → Secrets and variables → Actions → Variables に登録します（set-github.sh がまとめて登録します）
 name: deploy
 
 on:
