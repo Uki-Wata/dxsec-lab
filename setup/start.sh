@@ -11,11 +11,11 @@ cd ~/environment
 step() { printf '\n\033[1;34m== %s\033[0m\n' "$*"; }
 
 if ! command -v gh >/dev/null || ! command -v codex >/dev/null; then
-  step "道具を入れます（数分かかります）"
+  step "ツールをインストールします（数分かかります）"
   tmp=$(mktemp -d)
   curl -fsSL "https://github.com/${DXSEC_TEMPLATE:-Uki-Wata/dxsec-lab}/archive/refs/heads/main.tar.gz" -o "$tmp/t.tgz" 2>/dev/null \
     && tar -xzf "$tmp/t.tgz" -C "$tmp" && bash "$tmp"/*/setup/cloud9-setup.sh --no-login \
-    || { echo "道具を入れられませんでした。講師に声をかけてください"; exit 1; }
+    || { echo "ツールをインストールできませんでした。講師に声をかけてください"; exit 1; }
 fi
 
 step "1/4 GitHub にログインします"
@@ -56,7 +56,7 @@ fi
 git config --global user.name "$login"
 git config --global user.email "${uid}+${login}@users.noreply.github.com"
 
-step "3/4 道具を確かめます"
+step "3/4 ツールを確認します"
 for t in codex betterleaks semgrep grype syft zizmor actionlint pre-commit; do
   if command -v "$t" >/dev/null; then echo "  ok  $t"; else echo "  なし $t"; missing=1; fi
 done
