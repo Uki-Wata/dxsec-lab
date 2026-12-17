@@ -3,7 +3,7 @@
 #   1. GitHub にログインする（手元のブラウザでコードを入れる）。ユーザー名を、講師の AWS に登録する
 #   2. 自分の dxsec-lab を Cloud9 に取ってくる
 #   3. 道具が入っていなければ入れる
-#   4. Codex にログインする（手元のブラウザでコードを入れる）
+#   4. Codex にログインする（手元のブラウザでログインし、戻ってきたアドレスを貼り付ける）
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 cd ~/environment
@@ -66,9 +66,35 @@ if [ "${missing:-0}" = 1 ]; then bash dxsec-lab/setup/cloud9-setup.sh --no-login
 
 step "4/4 Codex にログインします"
 if [ ! -f ~/.codex/auth.json ]; then
-  echo "このあと表示されるURLを手元のブラウザで開き、配布済みのアカウントでログインしてから、コードを入れてください"
-  echo "コードの有効期限は15分です。切れたときは、コマンド集の最初のコマンドをもう一度貼り付けてください"
-  codex login --device-auth
+  # デバイスコードを使わない方法：ブラウザが戻ってきたアドレスを貼り付けてもらい、Cloud9 の中で Codex に渡す
+  log=$(mktemp)
+  codex login >"$log" 2>&1 &
+  pid=$!
+  for _ in $(seq 30); do grep -q 'https://auth.openai.com/oauth/authorize' "$log" && break; sleep 1; done
+  url=$(grep -o 'https://auth.openai.com/oauth/authorize[^ ]*' "$log" | head -1 || true)
+  if [ -z "$url" ]; then kill "$pid" 2>/dev/null; echo "Codex のログイン用のURLを表示できませんでした。講師に声をかけてください"; exit 1; fi
+  echo "次のURLを手元のブラウザで開き、配布済みのアカウントでログインしてください"
+  echo
+  echo "$url"
+  echo
+  echo "ログインすると「このサイトにアクセスできません」と表示されます。これで正常です"
+  echo "そのときのアドレス欄（localhost:1455 で始まるもの）をすべてコピーし、ここに貼り付けて Enter を押してください"
+  while kill -0 "$pid" 2>/dev/null; do
+    read -r -p "> " cb || break
+    cb=$(printf '%s' "$cb" | tr -d '[:space:]')
+    case "$cb" in
+      *localhost:1455/auth/callback\?*|*127.0.0.1:1455/auth/callback\?*) ;;
+      *) echo "localhost:1455 で始まるアドレスを、すべて貼り付けてください"; continue ;;
+    esac
+    code=$(curl -s -o /dev/null -w '%{http_code}' --noproxy '*' "http://127.0.0.1:1455/auth/callback?${cb#*\?}" || true)
+    if [ "$code" = 400 ]; then echo "このアドレスでは、ログインできません。上のURLを開き直してログインし、新しいアドレスをすべて貼り付けてください"; continue; fi
+    break
+  done
+  if ! wait "$pid" || [ ! -f ~/.codex/auth.json ]; then
+    tail -3 "$log"
+    echo "Codex にログインできませんでした。コマンド集の最初のコマンドをもう一度貼り付けてください"; exit 1
+  fi
+  echo "Codex にログインしました"
 fi
 
 printf '\n\033[1;32m準備ができました。\033[0m 以降のコマンドは、ブラウザで開いた「コマンド集」からコピーして貼り付けてください\n'
