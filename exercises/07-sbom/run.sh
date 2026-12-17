@@ -7,7 +7,7 @@ L=~/environment/dxsec-lab
 W=~/environment/sbom-work
 E=$L/exercises/07-sbom
 cd "$L"
-[ -f .github/workflows/deploy.yml ] || { echo "deploy.yml がありません。第6コマの演習3を先に終えてください"; exit 1; }
+[ -f .github/workflows/deploy.yml ] || { echo "deploy.yml がありません。第6コマの手順書の手順4と手順5を先に終えてください"; exit 1; }
 
 echo "== 1 OSSを古いバージョンにして、ステージングだけに出します（try/old-deps のブランチ）"
 git switch main -q && git pull -q
