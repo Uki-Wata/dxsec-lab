@@ -41,7 +41,14 @@ mkdir -p app/unused-java
 curl -fsSL -o "$J" https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar
 echo "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0  $J" | sha256sum -c --quiet -   || { rm -f "$J"; echo "log4j の jar の指紋が合いません。講師に声をかけてください"; exit 1; }
 cp "$E/sample/unused-java-README.md" app/unused-java/README.md
-git add app/requirements.txt app/unused-java
+# 暗い写真を明るくする処理と、デプロイのあとに動く写真のテストを足します（アプリの中身が違っても、全員が同じ結果になります）
+cp "$E/photo/photo_light.py" app/photo_light.py
+python3 "$E/photo/add.py" app/app.py
+S=.github/scripts
+if ! grep -q "deploy-only.sh" "$S/deploy-express.sh"; then mv "$S/deploy-express.sh" "$S/deploy-only.sh"; fi
+cp "$E/photo/deploy-and-test.sh" "$S/deploy-express.sh"
+chmod +x "$S/deploy-express.sh" "$S/deploy-only.sh"
+git add app/requirements.txt app/unused-java app/photo_light.py app/app.py "$S"
 git commit -q -m "演習4：OSSを古いバージョンにして、ステージングで調べる" || true
 git push -q -u origin try/old-deps --force
 echo "   GitHub の Actions で deploy が動き始めます。本番（production）の段階は飛ばされます"
@@ -51,6 +58,8 @@ rm -rf "$W" && cp -r "$L/app" "$W"
 cp "$E/判定シート.csv" "$E/vex-example.json" "$E/指示文.txt" "$W/"
 cd "$W"
 syft dir:. -o cyclonedx-json=sbom.cdx.json -o table
+# SBOM は1行で書き出されるので、人が読みやすいように改行する（中身は変えない）
+python3 -m json.tool --indent 2 --no-ensure-ascii sbom.cdx.json sbom.tmp && mv sbom.tmp sbom.cdx.json
 echo "== 3 脆弱性の情報と照らし合わせます（Grype。EPSS と KEV の列も出ます）"
 grype sbom:sbom.cdx.json -o json --file grype.json
 grype sbom:sbom.cdx.json -o table
