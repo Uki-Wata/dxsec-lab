@@ -117,6 +117,38 @@ def pypi_exists(name: str) -> bool:
         return True
 
 
+# pip install の指定のうち、すぐ後ろに値（フォルダや URL など）をとるもの。値は部品の名前ではない
+PIP_VALUE_OPTIONS = set(
+    "-t --target -r --requirement -c --constraint -e --editable -i --index-url --extra-index-url"
+    " -f --find-links --prefix --root --src --platform --python-version --implementation --abi"
+    " --only-binary --no-binary --upgrade-strategy --report -C --config-settings"
+    " --cache-dir --log --proxy --retries --timeout --trusted-host --cert --client-cert --progress-bar".split()
+)
+
+# pip install の後ろを、次のコマンド（; && | 改行）の手前まで読む。引用符の中の記号と 2>&1 では区切らない
+PIP_INSTALL = r"""\b(?:pip[\d.]*|python[\d.]*\s+-m\s+pip)\s+install(?=\s)((?:"[^"]*"|'[^']*'|>&|&>|[^;&|\n"'])*)"""
+
+
+def pip_packages(cmd: str):
+    """コマンドの中のすべての pip install から、部品の名前だけを取り出す"""
+    cmd = re.sub(r"\\\r?\n", " ", cmd)  # 行末の \ で続く行は、1行につなげる
+    for m in re.finditer(PIP_INSTALL, cmd):
+        try:
+            args = shlex.split(m.group(1))
+        except ValueError:
+            args = m.group(1).split()
+        skip_next = False
+        for a in args:
+            if skip_next:
+                skip_next = False
+            elif re.match(r"(\d*|&)[<>]", a):  # 2>&1 や > log.txt などの出力先
+                skip_next = a.rstrip("&")[-1:] in "<>"
+            elif a.startswith("-"):
+                skip_next = a in PIP_VALUE_OPTIONS
+            elif a != "." and not a.endswith(".txt"):
+                yield a
+
+
 def check_bash(cmd: str) -> None:
     for pat, label in DANGEROUS:
         if re.search(pat, cmd):
@@ -134,17 +166,9 @@ def check_bash(cmd: str) -> None:
     for p in PROTECTED:
         if re.search(rf"(>|tee|sed\s+-i|mv|cp|rm)[^;&|]*{re.escape(p)}", cmd):
             deny(f"{p} はハーネスの設定なので変更できません。")
-    m = re.search(r"\b(?:pip3?|python3? -m pip)\s+install\s+(.+)", cmd)
-    if m:
-        try:
-            args = shlex.split(m.group(1))
-        except ValueError:
-            args = m.group(1).split()
-        for a in args:
-            if a.startswith("-") or a.endswith(".txt") or a in (".", "-e"):
-                continue
-            if not pypi_exists(a):
-                deny(f"部品 {a} は PyPI に見つかりません。名前を確かめるか、標準ライブラリで書けないか検討してください。")
+    for a in pip_packages(cmd):
+        if not pypi_exists(a):
+            deny(f"部品 {a} は PyPI に見つかりません。名前を確かめるか、標準ライブラリで書けないか検討してください。")
 
 
 def main() -> None:
