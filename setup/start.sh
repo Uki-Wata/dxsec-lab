@@ -72,8 +72,8 @@ if [ ! -f ~/.codex/auth.json ]; then
   pid=$!
   for _ in $(seq 30); do grep -q 'https://auth.openai.com/oauth/authorize' "$log" && break; sleep 1; done
   url=$(grep -o 'https://auth.openai.com/oauth/authorize[^ ]*' "$log" | head -1 || true)
-  if [ -z "$url" ]; then kill "$pid" 2>/dev/null; echo "Codex のログイン用のURLを表示できませんでした。講師に声をかけてください"; exit 1; fi
-  echo "次のURLを手元のブラウザで開き、配布済みのアカウントでログインしてください"
+  if [ -z "$url" ]; then kill "$pid" 2>/dev/null || true; echo "Codex のログイン用のURLを表示できませんでした。講師に声をかけてください"; exit 1; fi
+  echo "次のURLを手元のブラウザで開き、所属の組織から配布されているアカウントでログインしてください"
   echo
   echo "$url"
   echo
@@ -86,11 +86,16 @@ if [ ! -f ~/.codex/auth.json ]; then
       *localhost:1455/auth/callback\?*|*127.0.0.1:1455/auth/callback\?*) ;;
       *) echo "127.0.0.1:1455 で始まるアドレスを、すべて貼り付けてください"; continue ;;
     esac
-    code=$(curl -s -o /dev/null -w '%{http_code}' --noproxy '*' "http://127.0.0.1:1455/auth/callback?${cb#*\?}" || true)
+    code=$(curl -sL -o /dev/null -w '%{http_code}' --noproxy '*' "http://127.0.0.1:1455/auth/callback?${cb#*\?}" || true)
     if [ "$code" = 400 ]; then echo "このアドレスでは、ログインできません。上のURLを開き直してログインし、新しいアドレスをすべて貼り付けてください"; continue; fi
     break
   done
-  if ! wait "$pid" || [ ! -f ~/.codex/auth.json ]; then
+  # ログインが済むと auth.json ができる。Codex のログインの待ち受けが残ることがあるため、できたら止める
+  for _ in $(seq 20); do { [ -f ~/.codex/auth.json ] || codex login status >/dev/null 2>&1; } && break; kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+  sleep 1
+  kill "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  if [ ! -f ~/.codex/auth.json ] && ! codex login status >/dev/null 2>&1; then
     tail -3 "$log"
     echo "Codex にログインできませんでした。コマンド集の最初のコマンドをもう一度貼り付けてください"; exit 1
   fi
