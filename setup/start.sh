@@ -78,13 +78,13 @@ if [ ! -f ~/.codex/auth.json ]; then
   echo "$url"
   echo
   echo "ログインすると「このサイトにアクセスできません」と表示されます。これで正常です"
-  echo "そのときのアドレス欄（localhost:1455 で始まるもの）をすべてコピーし、ここに貼り付けて Enter を押してください"
+  echo "そのときのアドレス欄（127.0.0.1:1455 で始まるもの）をすべてコピーし、ここに貼り付けて Enter を押してください"
   while kill -0 "$pid" 2>/dev/null; do
     read -r -p "> " cb || break
     cb=$(printf '%s' "$cb" | tr -d '[:space:]')
     case "$cb" in
       *localhost:1455/auth/callback\?*|*127.0.0.1:1455/auth/callback\?*) ;;
-      *) echo "localhost:1455 で始まるアドレスを、すべて貼り付けてください"; continue ;;
+      *) echo "127.0.0.1:1455 で始まるアドレスを、すべて貼り付けてください"; continue ;;
     esac
     code=$(curl -s -o /dev/null -w '%{http_code}' --noproxy '*' "http://127.0.0.1:1455/auth/callback?${cb#*\?}" || true)
     if [ "$code" = 400 ]; then echo "このアドレスでは、ログインできません。上のURLを開き直してログインし、新しいアドレスをすべて貼り付けてください"; continue; fi
