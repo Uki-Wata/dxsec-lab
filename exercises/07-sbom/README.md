@@ -16,8 +16,8 @@
 
 ## 練習用のSBOM
 
-`練習用のSBOM.json` は、講義の練習2で使う小さな SBOM です。架空の点検記録アプリの部品8つを、CycloneDX（SBOM の書き方のルールの1つ）の形式で書いています。
-Cloud9 で開き、Ctrl＋F で `log4j` を探して、部品の名前、バージョン、PURL（部品の種類、名前、バージョンを1行で表す書き方）を目で読み取ります。演習で Syft が作る `sbom-work/sbom.cdx.json` も、同じ形式です。
+`練習用のSBOM.json` は、講義の練習2で使う小さな SBOM です。架空の点検記録アプリのOSS 8つを、CycloneDX（SBOM の書き方のルールの1つ）の形式で書いています。
+Cloud9 で開き、Ctrl＋F で `log4j` を探して、OSSの名前、バージョン、PURL（OSSの種類、名前、バージョンを1行で表す書き方）を目で読み取ります。演習で Syft が作る `sbom-work/sbom.cdx.json` も、同じ形式です。
 
 ## 仮想企業での想定
 
