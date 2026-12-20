@@ -49,7 +49,7 @@ if ! grep -q "deploy-only.sh" "$S/deploy-express.sh"; then mv "$S/deploy-express
 cp "$E/photo/deploy-and-test.sh" "$S/deploy-express.sh"
 chmod +x "$S/deploy-express.sh" "$S/deploy-only.sh"
 git add app/requirements.txt app/unused-java app/photo_light.py app/app.py "$S"
-git commit -q -m "OSSを古いバージョンにして、ステージングで調べる" || true
+git commit -q -m "演習4：OSSを古いバージョンにして、ステージングで調べる" || true
 git push -q -u origin try/old-deps --force
 echo "   GitHub の Actions で deploy が動き始めます。本番（production）の段階は飛ばされます"
 
