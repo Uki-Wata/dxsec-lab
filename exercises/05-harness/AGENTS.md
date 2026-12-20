@@ -24,6 +24,7 @@
 - Python 3.12 と Flask で作り、`app/app.py` に Flask のアプリを変数 `app` として置く（Dockerfile が gunicorn で `app:app` を 8080 番で動かす）
 - `/ping` は、ログインなしで `{"status": "ok", "version": 環境変数 APP_VERSION の値}` を返す
 - 鍵は環境変数 `SECRET_KEY` から読む
+- ホスト名で接続を絞らない。Cloud9 のプレビュー、ステージングと本番のURL、ロードバランサーの死活確認のどこから開かれても動くようにする
 - 外部のサービス（ほかのAPI、メールの送信、外部のデータベース）につながない。データは SQLite でコンテナの中に置き、配置し直すと消えてよい
 - 部品は `app/requirements.txt` に版を固定して書く。テストは `app/tests/` に pytest で書き、`/ping` のテストも書く
 - `app/Dockerfile` は変更しない
