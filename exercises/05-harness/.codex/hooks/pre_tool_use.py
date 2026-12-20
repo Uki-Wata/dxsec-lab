@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Codex の PreToolUse フック（演習2のハーネス）
+"""Codex の PreToolUse フック（第5コマのハーネス）
 
 標準入力で受け取ったツールの呼び出しを確かめ、決まりに反するものを止めます。
   1. 守るべきファイル（.codex/ .github/ など）の変更

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Codex の Stop フック（演習2のハーネス）
+"""Codex の Stop フック（第5コマのハーネス）
 
 Codex が作業を終えようとしたときに scripts/check.sh を実行し、
 失敗していれば、その結果を渡して作業を続けさせます。

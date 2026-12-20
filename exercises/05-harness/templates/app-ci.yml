@@ -1,4 +1,4 @@
-# 演習2：アプリのCI（.github/workflows/app-ci.yml に置かれます）
+# 第5コマ：アプリのCI（.github/workflows/app-ci.yml に置かれます）
 # 速い検査は手元（フックと pre-commit）で、時間のかかる検査と全体の確認はここで行います
 # checks：main の関門で必須にする検査、codeql：結果を Security のタブで見る検査
 name: app-ci

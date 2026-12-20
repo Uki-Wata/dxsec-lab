@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習2のハーネスを置き、プルリクエストを作ります
+# 第5コマのハーネスを置き、プルリクエストを作ります
 set -euo pipefail
 cd ~/environment/dxsec-lab
 git switch main -q && git pull -q

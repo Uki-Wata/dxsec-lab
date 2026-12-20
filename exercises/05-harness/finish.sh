@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習2の結果を commit して push し、プルリクエストを作ります（commit の前に pre-commit が動きます）
+# 第5コマの結果を commit して push し、プルリクエストを作ります（commit の前に pre-commit が動きます）
 set -euo pipefail
 cd ~/environment/dxsec-lab
 git add -A

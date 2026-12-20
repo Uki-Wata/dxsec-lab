@@ -1,4 +1,4 @@
-# コミットの前に動く検査（演習2）
+# コミットの前に動く検査（第5コマ）
 # 道具は setup/install-tools.sh で入れたものを使います
 repos:
   - repo: local

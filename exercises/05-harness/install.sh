@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習2のハーネスを、リポジトリの直下に置きます
+# 第5コマのハーネスを、リポジトリの直下に置きます
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 SRC="$ROOT/exercises/05-harness"

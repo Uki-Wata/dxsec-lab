@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演習2のアプリを作るためのブランチを作り、Codex を起動します
+# 第5コマのアプリを作るためのブランチを作り、Codex を起動します
 set -euo pipefail
 cd ~/environment/dxsec-lab
 git switch main -q && git pull -q
